@@ -1,4 +1,4 @@
-# Vaughn’s NullParadox Expression (VNE) Core Kernel
+# Vaughn’s NullParadox Expression (VNE)
 
 ## Repository Metadata
 - **Lead Investigator:** Justin William Vaughn (Independent Researcher)
