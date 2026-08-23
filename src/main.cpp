@@ -10,6 +10,8 @@
 #include <cstdint>
 #include <functional>
 #include <cmath>
+#include <fstream>
+#include <sstream>
 
 enum VaughnState : uint8_t {
     V_CAUSE  = 0x00, // 0b00 -> Present Cause / Interactive Null
@@ -33,8 +35,10 @@ struct MatrixRegistryNode {
     uint16_t matrix_id;
     uint8_t  data_set_id;
     uint8_t  table_id;
-    const char* physics_field;
-    const char* operator_formula;
+    std::string physics_field;
+    std::string governing_equation;
+    std::string node_name;
+    std::string equation_name;
 };
 
 // Vaughn Independent State Tensor Node Outbound Tracking Structure
@@ -252,66 +256,17 @@ const MatrixRegistryNode GLOBAL_256_MATRIX[] = {
     { 200, 8, 13, "Acoustics", "I = p^2/rc" },
     { 201, 9, 13, "Acoustics", "I = p^2/rc" },
     { 202, 10, 13, "Acoustics", "I = p^2/rc" },
-    { 203, 11, 13, "Acoustics", "I = p^2/rc" },
-    { 204, 12, 13, "Acoustics", "I = p^2/rc" },
-    { 205, 13, 13, "Acoustics", "I = p^2/rc" },
-    { 206, 14, 13, "Acoustics", "I = p^2/rc" },
-    { 207, 15, 13, "Acoustics", "I = p^2/rc" },
-    { 208, 16, 13, "Acoustics", "I = p^2/rc" },
-    { 209, 1, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 210, 2, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 211, 3, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 212, 4, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 213, 5, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 214, 6, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 215, 7, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 216, 8, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 217, 9, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 218, 10, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 219, 11, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 220, 12, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 221, 13, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 222, 14, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 223, 15, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 224, 16, 14, "Aerodynamics", "L = 0.5rv^2ACL" },
-    { 225, 1, 15, "Classical Mechanics", "L = T - V" },
-    { 226, 2, 15, "Classical Mechanics", "L = T - V" },
-    { 227, 3, 15, "Classical Mechanics", "L = T - V" },
-    { 228, 4, 15, "Classical Mechanics", "L = T - V" },
-    { 229, 5, 15, "Classical Mechanics", "L = T - V" },
-    { 230, 6, 15, "Classical Mechanics", "L = T - V" },
-    { 231, 7, 15, "Classical Mechanics", "L = T - V" },
-    { 232, 8, 15, "Classical Mechanics", "L = T - V" },
-    { 233, 9, 15, "Classical Mechanics", "L = T - V" },
-    { 234, 10, 15, "Classical Mechanics", "L = T - V" },
-    { 235, 11, 15, "Classical Mechanics", "L = T - V" },
-    { 236, 12, 15, "Classical Mechanics", "L = T - V" },
-    { 237, 13, 15, "Classical Mechanics", "L = T - V" },
-    { 238, 14, 15, "Classical Mechanics", "L = T - V" },
-    { 239, 15, 15, "Classical Mechanics", "L = T - V" },
-    { 240, 16, 15, "Classical Mechanics", "L = T - V" },
-    { 241, 1, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 242, 2, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 243, 3, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 244, 4, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 245, 5, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 246, 6, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 247, 7, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 248, 8, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 249, 9, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 250, 10, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 251, 11, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 252, 12, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 253, 13, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 254, 14, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 255, 15, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" },
-    { 256, 16, 16, "Geophysics", "vp = sqrt((K + 1.33G)/r)" }
+    { 203, 11, 13, 
 };
 
 int main() {
     std::cout << "======================================================================\n";
-    std::cout << " PRODUCTION ACTIVE: VAUGHN'S NULLPARADOX KERNEL v1.0.2-STABLE\n";
+    std::cout << " PRODUCTION ACTIVE: VAUGHN'S NULLPARADOX KERNEL v1.0.2-DYNAMMIC\n";
     std::cout << "======================================================================\n\n";
+
+    if (!loadMatrixFromCSV("update.csv")) {
+        return 1;
+    }
 
     std::vector<ShuntRecord> destination_table;
     uint32_t parameter_v = 100;
