@@ -132,6 +132,7 @@ int main() {
     // Run parallel channels using your dynamic file row volume count
     for (size_t i = 0; i < total_nodes; i += 4) {
         batch_tracker++;
+        size_t current_idx = i;
 
         for (uint8_t channel = 0; channel < 4; ++channel) {
             size_t current_idx = i + channel;
